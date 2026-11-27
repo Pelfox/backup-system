@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-source /etc/restic/betterstack.env
+source "${1:-/etc/restic/betterstack.env}"
 
 : "${HEARTBEAT_URL:?Heartbeat URL is not configured}"
 

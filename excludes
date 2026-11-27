@@ -7,3 +7,4 @@
 
 **/*.log
 /etc/restic/betterstack.env
+/etc/restic/betterstack-maintenance.env

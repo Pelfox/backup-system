@@ -1,0 +1,36 @@
+[Unit]
+Description=Restic Repository Maintenance and Integrity Check
+Documentation=https://restic.readthedocs.io/
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+
+WorkingDirectory=/etc/restic
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Repository maintenance
+ExecStart=/bin/bash /etc/restic/maintenance.sh
+
+# Better Stack notification
+ExecStopPost=-/bin/bash /etc/restic/notify.sh /etc/restic/betterstack-maintenance.env
+
+# Resource priorities
+Nice=15
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+# Security
+UMask=0077
+
+# Timeouts
+TimeoutStartSec=3h
+TimeoutStopSec=2min
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=restic-maintenance

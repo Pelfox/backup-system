@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly Restic Repository Maintenance Timer
+
+[Timer]
+OnCalendar=Sun *-*-* 05:00:00
+Persistent=true
+AccuracySec=1min
+Unit=restic-maintenance.service
+
+[Install]
+WantedBy=timers.target
