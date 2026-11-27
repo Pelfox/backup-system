@@ -1,0 +1,6 @@
+RESTIC_REPOSITORY="s3:https://..."
+AWS_ACCESS_KEY_ID="..."
+AWS_SECRET_ACCESS_KEY="..."
+AWS_DEFAULT_REGION="..."
+RESTIC_PASSWORD_FILE="/etc/restic/password"
+RESTIC_CACHE_DIR="/var/cache/restic"

@@ -1,0 +1,9 @@
+**/.cache
+**/node_modules
+**/__pycache__
+**/.local/share/Trash
+/etc/restic/password
+/etc/restic/env
+
+**/*.log
+/etc/restic/betterstack.env

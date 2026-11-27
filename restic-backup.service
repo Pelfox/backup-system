@@ -1,0 +1,37 @@
+[Unit]
+Description=Restic Docker and PostgreSQL Backup
+Documentation=https://restic.readthedocs.io/
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+
+WorkingDirectory=/etc/restic
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Backup
+ExecStart=/bin/bash /etc/restic/create-backup.sh
+
+# Better Stack notification
+ExecStopPost=-/etc/restic/notify.sh
+
+# Resource priorities
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+# Security
+UMask=0077
+
+# Timeouts
+TimeoutStartSec=1h
+TimeoutStopSec=2min
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=restic-backup
